@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="写真と調書から、銃器が米国連邦法（NFA／GCA）でどう分類されるかを当てる非公式パロディクイズ。自分の銃の写真をブラウザ内のAIが鑑定する「持ち込み鑑定（β）」つき。ATFや米国政府とは無関係です。">
+<meta name="theme-color" content="#071635">
+<title>ATF：合法か、違法か？ — 連邦銃器法 分類クイズ（非公式パロディ）</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=20261202a">
+</head>
+<body>
+<a class="skip" href="#main">メインコンテンツへスキップ</a>
+<noscript><p style="padding:16px;background:#fff3cd">このサイトの利用にはJavaScriptを有効にしてください。</p></noscript>
+<div id="app">
+<section class="gov" aria-label="このサイトについて"><div class="wrap">
+  <svg width="16" height="11" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" fill="#fff"/><path d="M0 0h16v1.6H0zm0 3.1h16v1.6H0zm0 3.2h16v1.5H0zm0 3.1h16V11H0z" fill="#d83933"/><rect width="7" height="6" fill="#1a4480"/></svg>米国政府の公式ウェブサイトでは<b>ありません</b>
+  <button id="govBtn" aria-expanded="false" aria-controls="govMore">見分け方はこちら ⌄</button>
+  <div id="govMore" hidden><div><b>公式サイトのアドレスは .gov で終わります</b>このページは .gov ではありません。個人が作った非公式のパロディクイズです。</div><div><b>誰にも通報されません</b>回答や記録はお使いのブラウザの中だけに保存されます。画面上の「通報」「突入」はすべて演出です。</div></div>
+</div></section>
+<header class="site"><div class="wrap">
+  <a class="logo" href="#" data-act="home" aria-label="ホームへ">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="35" fill="#fff"/><circle cx="36" cy="36" r="32" fill="#1a4480"/><circle cx="36" cy="36" r="25.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="1.6 3.4"/><circle cx="36" cy="36" r="20" fill="#fff"/><path d="M36 21l12 5v9c0 8-5 13-12 16-7-3-12-8-12-16v-9z" fill="#1a4480"/><text x="36" y="43" text-anchor="middle" font-size="18" font-weight="700" fill="#ffbe2e" font-family="Arial,sans-serif">?</text></svg>
+    <b>ATF</b><span>合法か、違法か？<br>連邦銃器法 分類クイズ<small>非公式パロディ／A.T.F.＝「武器庫、もうおしまい」（Armory Terribly F***ed）</small></span></a>
+  <div class="util">
+    <div class="ulinks"><a href="#" data-act="how">遊び方</a><a href="#" data-act="rec">記録</a><a href="#" data-act="src">出典・クレジット</a><button id="bSound">音：オン</button></div>
+    <div class="sbox"><div class="sfield menu"><span id="hMenu"></span></div><button class="sbtn menu" id="hStart">開始 ▸</button>
+      <div class="sfield game" aria-live="polite"><span id="hSv">スコア 0000</span><span id="hQ"></span><span id="hCombo"></span></div><button class="sbtn game" id="bQuit">中断</button></div>
+  </div>
+  <nav class="pnav" aria-label="メインメニュー"><a href="#" data-act="home">ホーム</a><a href="#" data-act="NORMAL">通常審査</a><a href="#" data-act="ENDLESS">エンドレス審査</a><a href="#" data-act="TRAINING">研修モード</a><a href="#" data-act="scan">持ち込み鑑定<sup>β</sup></a></nav>
+</div></header>
+<main id="main">
+<section class="screen" id="sStart">
+  <div class="hero"><img id="heroImg" alt="" referrerpolicy="no-referrer"><img class="agentimg mascot" alt="">
+    <div class="herotxt"><b>ATF：合法か、違法か？</b><span>その銃、米国連邦法で合法ですか？</span></div>
+    <button id="heroPrev" aria-label="前の写真">‹</button><button id="heroNext" aria-label="次の写真">›</button></div>
+  <div class="herocap" id="heroCap"></div>
+  <a class="newsbar" href="https://www.atf.gov/media/30961/download" target="_blank" rel="noopener">ATFがNFAガイダンスを発表 – オープンレターを読む<small style="font-size:13px;display:block;opacity:.85">2026年10月9日付（英語・公式サイト）。このクイズの判定基準に反映済みです。</small></a>
+  <div class="helpbox"><label for="selMode">本日はどのようなご用件ですか？</label><select id="selMode"></select><button class="btn" id="bStart">審査を開始</button></div>
+  <a class="scanbar" href="#" data-act="scan"><span class="new">NEW</span><b>持ち込み鑑定（β）— あなたの銃の写真を鑑定</b><span class="d">AIが外観から種類を推定し、クイズと同じルールエンジンが連邦法上の分類を判定します。写真は端末の外へ送信されません。</span><i>鑑定を受ける ▸</i></a>
+  <h2 class="center">「ATF：合法か、違法か？」について</h2>
+  <p class="lead">写真と調書を手がかりに、その銃器が米国連邦法（NFA／GCA）でどう分類され、民間人にとって合法・規制対象・禁止のどれに当たるかを判定する、非公式のパロディクイズです。短銃身ライフル（SBR）とブレース付きピストル、玩具風に塗られた実銃と本物の玩具、手回しのガトリング砲と電動のミニガン——見た目では決まらない「きわどい」事例を多数収録しています。判定はすべてルールエンジンが条文・ATFの公表資料に基づいて導き、出典と確認日を表示します。手元の写真を同じエンジンで調べられる「持ち込み鑑定（β）」もあります。</p>
+  <div class="grid4">
+    <a class="card" href="#" data-act="NORMAL"><h4>通常審査</h4><div class="tile">10</div><p>ランダムな10問で腕試し。出題は毎回入れ替わります</p></a>
+    <a class="card" href="#" data-act="ENDLESS"><h4>エンドレス審査</h4><div class="tile">∞</div><p>正解し続ける限り終わりません。1問ミスで終了</p></a>
+    <a class="card" href="#" data-act="TRAINING"><h4>研修モード</h4><div class="tile lt">研</div><p>全問題を一巡。毎回、判定の過程と出典を表示します</p></a>
+    <a class="card" href="#" data-act="raid"><h4>通報してみる</h4><div class="tile red"><img class="agentimg" alt=""></div><p>「禁止」判定時の突入演出を確認できます（演出です）</p></a>
+    <a class="card" href="#" data-act="how"><h4>遊び方</h4><div class="tile">？</div><p>ルール、カテゴリ、4つの法的地位の説明</p></a>
+    <a class="card" href="#" data-act="rec"><h4>記録</h4><div class="tile">★</div><p>自己ベスト、最近の成績、前回の回答履歴</p></a>
+    <a class="card" href="#" data-act="src"><h4>出典・クレジット</h4><div class="tile lt">§</div><p>条文・ATF資料の一覧と確認日、画像のライセンス</p></a>
+    <a class="card" href="https://www.atf.gov/firearms/update-to-nfa-transfer-guidance" target="_blank" rel="noopener"><h4>公式情報（ATF.gov）</h4><div class="tile lt">↗</div><p>本物のATFによるNFAガイダンスとFAQ（英語）</p></a>
+  </div>
+  <div class="cols">
+    <div class="panel" id="howBox">
+      <h3>遊び方</h3>
+      <p>写真と<b>調書</b>（銃身長・発射機構・登録記録など）をよく読んでください。<b>ステップ1</b>で銃そのもののカテゴリを、<b>ステップ2</b>で装着品を含む構成全体が民間人にとって連邦法上どう扱われるかを選びます。両方合って正解です。正解で+100点、連続正解でコンボボーナス（1連続ごとに+20点、最大+100点）。</p>
+      <dl class="legend">
+        <dt class="cL">合法</dt><dd>GCA（Title I）の通常の銃器、またはそもそも銃器に当たらない物。NFAの対象外。</dd>
+        <dt class="cR">規制対象</dt><dd>NFAが定義する品目：SBR、SBS、AOW、サプレッサー、デストラクティブ・デバイス、または1986年5月19日より前に適法に登録された機関銃。違法ではないが、特別な連邦規制の枠内でのみ適法（下のルール説明を参照）。</dd>
+        <dt class="cP">禁止</dt><dd>民間人が適法に所持できないもの：1986年5月19日以降の機関銃、未登録の機関銃、未登録のデストラクティブ・デバイス。</dd>
+        <dt class="cI">情報不足</dt><dd>決め手となる事実が写真にも調書にも無い場合。カテゴリ自体が決められないときは、どのカテゴリを選んでも正解です。</dd>
+      </dl>
+      <p class="note">出題は全問題を「袋」に入れてシャッフルし、上から引く方式です。全部を一巡するまで同じ問題は出ません（袋はブラウザに保存されます）。写真が複数ある銃は、出題のたびにランダムに1枚を表示します。</p>
+      <p class="note"><b>持ち込み鑑定（β）：</b>手元の写真を選ぶと、ブラウザ内のAIが外観から種類を推定します（任意・初回のみ約90MBのモデルをダウンロード）。銃身長や発射機構など写真では分からない事実を調書に入力すると、クイズと同じルールエンジンが分類します。写真は端末の外へ送信されません。AIが合法・違法を決めることはありません。</p>
+      <p class="note"><b>⚠ 光の点滅について：</b>判定演出には速い点滅と画面の揺れが含まれます。光に敏感な方は「点滅を抑える」をオンにしてください。</p>
+    </div>
+    <div class="panel">
+      <h3>設定</h3>
+      <div class="opts"><button id="oSound" aria-pressed="true">効果音</button><button id="oRf" aria-pressed="false">点滅を抑える</button><button id="oSkip" aria-pressed="false">演出をスキップ</button>
+        <label>判定ルール<select id="oRules"></select></label></div>
+      <p class="note" id="ruleNote"></p>
+      <h3 style="margin-top:18px">記録</h3>
+      <div id="records" class="scroll"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="sGame" hidden>
+  <nav class="crumb" aria-label="現在位置">ホーム › 火器 › 分類審査 › <b id="crumbQ"></b></nav>
+  <div class="qhead"><h1>この銃器を分類してください</h1><span class="tag" id="hMode"></span></div>
+  <div class="main">
+    <figure class="evi"><div class="frame"><img id="gImg" alt="分類対象の銃器の写真" referrerpolicy="no-referrer" decoding="async">
+      <div class="ph" id="gPh"></div><div class="tagid" id="gTag"></div><div class="plate" id="gPlate" hidden></div></div><figcaption id="gCredit"></figcaption></figure>
+    <aside class="case"><h3>調書<small>この問題のための想定データです。寸法や記録は写真から読み取ったものではありません。</small></h3><dl id="gCase"></dl></aside>
+  </div>
+  <div id="gControls">
+    <h2 class="step"><i>1</i>カテゴリを選択</h2><div class="cats" id="gCats"></div>
+    <h2 class="step"><i>2</i>法的地位を選択<small>装着品を含む構成全体・民間人の場合</small></h2><div class="stats" id="gStats"></div>
+    <button class="big" id="bAnswer" disabled>回答する</button>
+    <p class="keys">キーボード：1〜8 カテゴリ ・ L／R／P／I 法的地位 ・ Enter 回答</p>
+  </div>
+  <div id="gReveal" hidden></div>
+</section>
+
+<section class="screen" id="sScan" hidden>
+  <nav class="crumb" aria-label="現在位置">ホーム › 火器 › <b>持ち込み鑑定（β）</b></nav>
+  <div class="qhead"><h1>持ち込み鑑定 — 写真の銃を分類する</h1><span class="tag">β版</span></div>
+  <div class="box sc-intro"><h4>この鑑定のしくみ</h4>
+    <ol><li>写真を選ぶ（端末の外へは送信しません）</li><li>AIが外観から種類を推定する（任意）</li><li>写真では分からない事実 — 発射機構・銃身長・全長・登録の有無 — を調書に入力する</li><li>クイズと同じルールエンジンが、米国連邦法（NFA／GCA）上の分類を判定する</li></ol>
+    <p>合法・違法をAIが決めることはありません。法的助言ではなく、対象は米国連邦法のみです（州法や、日本の銃刀法など米国外の法令は対象外）。</p></div>
+  <div class="main">
+    <figure class="evi">
+      <div class="frame" id="scDrop" tabindex="0" role="button" aria-label="鑑定する写真を選ぶ"><img id="scImg" alt="鑑定する写真のプレビュー" hidden><div class="ph" id="scPh"></div><div class="tagid" id="scTag"></div></div>
+      <figcaption>🔒 写真はこのブラウザの中だけで処理します。アップロード・保存・共有は行いません（ページを閉じると消えます）。</figcaption>
+      <p class="sc-err" id="scNote" role="alert" hidden></p>
+      <div class="scbtns"><button class="btn" id="scPick">写真を選ぶ</button><button class="btn alt" id="scSample">サンプル画像で試す</button><button class="btn alt" id="scClear" hidden>やり直す（写真と入力を消す）</button></div>
+      <input type="file" id="scFile" accept="image/*" hidden>
+    </figure>
+    <aside class="case sc-ai" aria-live="polite"><h3>AIの見立て<small>外観からの推定です。合法・違法はAIが決めません。</small></h3><div id="scAIBody"></div></aside>
+  </div>
+  <div id="scFormWrap">
+    <h2 class="step"><i>1</i>調書を作成<small>分からない項目は「不明」のままで構いません</small></h2>
+    <div class="sc-form" id="scForm"></div>
+    <h2 class="step"><i>2</i>判定</h2>
+    <label class="sc-rules" for="scRules">判定ルール<select id="scRules"></select></label>
+    <ul class="sc-err" id="scErr" hidden></ul>
+    <button class="big" id="scJudge" disabled>この内容で判定する</button>
+    <p class="keys">入力された事実をもとに、クイズと同じルールエンジンが判定します。足りない事実があれば「情報不足」になります。</p>
+  </div>
+  <div id="scReveal" hidden></div>
+</section>
+
+<section class="screen" id="sEnd" hidden></section>
+</main>
+<footer><div class="fwrap totop"><a href="#">ページの先頭へ戻る</a></div>
+<div class="ident"><div class="fwrap">
+  <div class="idrow"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="35" fill="#fff"/><circle cx="36" cy="36" r="32" fill="#1a4480"/><circle cx="36" cy="36" r="20" fill="#fff"/><path d="M36 21l12 5v9c0 8-5 13-12 16-7-3-12-8-12-16v-9z" fill="#1a4480"/><text x="36" y="43" text-anchor="middle" font-size="18" font-weight="700" fill="#ffbe2e" font-family="Arial,sans-serif">?</text></svg>
+    <div><b>ATF.gov ではありません</b>米国司法省の公式ウェブサイトではありません</div></div>
+  <div>米国政府の公式な情報・サービスをお探しですか？ <a href="https://www.atf.gov/" target="_blank" rel="noopener">ATF.gov（公式）</a> ／ <a href="https://www.usa.gov/" target="_blank" rel="noopener">USA.gov</a></div>
+  <p id="foot"></p>
+</div></div></footer>
+</div>
+
+<div id="fx" hidden role="alert" aria-live="assertive">
+  <div class="fx-bg"></div><div class="fx-tint"></div><div class="fx-l"></div><div class="fx-r"></div><div class="fx-scan"></div>
+  <div class="fx-bar"><span id="fxBar"></span></div>
+  <div class="fx-top" id="fxTop"></div>
+  <div class="fx-mid" id="fxMid"></div>
+  <div class="fx-foot">パロディ演出です。ATFや米国政府の公式システムではなく、誰にも通報されていません。</div>
+  <button id="fxSkip">スキップ ▸▸</button>
+</div>
+<div class="modal" id="modal" hidden><div><div id="modalBody"></div><button class="big alt" id="bClose" style="font-size:15px;padding:10px">閉じる</button></div></div>
+<script src="assets/js/law.js?v=20261202a" defer></script>
+<script src="assets/js/data.js?v=20261202a" defer></script>
+<script src="assets/js/app.js?v=20261202a" defer></script>
+<script src="assets/js/scan.js?v=20261202a" defer></script>
+</body>
+</html>
